@@ -1,5 +1,5 @@
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QColor, QFontDatabase, QPainter
+from PyQt6.QtCore import QPoint, Qt, pyqtSignal
+from PyQt6.QtGui import QColor, QFontDatabase, QPainter, QPen
 from PyQt6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -29,8 +29,21 @@ ENGINES = [
 ]
 
 
+class SignComboBox(QComboBox):
+    """Styled combo box that draws its own arrow, which Qt drops once the box is styled."""
+
+    def paintEvent(self, event) -> None:  # noqa: N802 (Qt API)
+        super().paintEvent(event)
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+        painter.setPen(QPen(QColor(255, 255, 255), 2))
+        x, y = self.width() - 20, self.height() // 2
+        painter.drawPolyline([QPoint(x - 5, y - 2), QPoint(x, y + 3), QPoint(x + 5, y - 2)])
+        painter.end()
+
+
 def _combo(codes, current: str) -> QComboBox:
-    combo = QComboBox()
+    combo = SignComboBox()
     for code in codes:
         combo.addItem(f"{language_name(code)} ({code})", code)
     index = combo.findData(current)

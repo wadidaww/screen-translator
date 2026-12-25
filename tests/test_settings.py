@@ -19,7 +19,7 @@ except ImportError:  # pragma: no cover - Qt missing in some environments
 
 
 @unittest.skipIf(QApplication is None, "PyQt6 not available")
-class FontChoiceTests(unittest.TestCase):
+class SettingsTests(unittest.TestCase):
     def setUp(self):
         self.app = QApplication.instance() or QApplication([])
         self.temp = tempfile.TemporaryDirectory()
@@ -60,6 +60,17 @@ class FontChoiceTests(unittest.TestCase):
         if not fixed:
             self.skipTest("no fixed-pitch font installed")
         self.assertNotEqual(self._paint(""), self._paint(fixed[0]))
+
+    def test_swap_exchanges_languages(self):
+        self.config.set("source_lang", "ja")
+        window = MainWindow(self.config)
+        window.swap_button.click()
+        self.assertEqual(window.source_lang.currentData(), "en")
+        self.assertEqual(window.target_lang.currentData(), "ja")
+
+    def test_auto_detect_cannot_be_swapped(self):
+        window = MainWindow(self.config)
+        self.assertFalse(window.swap_button.isEnabled())
 
     def _paint(self, family: str):
         overlay = OverlayWindow(font_size=20, font_family=family)

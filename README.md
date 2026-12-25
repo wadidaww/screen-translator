@@ -24,19 +24,19 @@ No API keys or accounts are needed.
 
 ### Use
 1. Open **OmniView Translator**, pick *Translate from* and *Translate to*.
-2. Tap **1. Allow display over other apps** and enable it.
-3. Tap **2. Show floating button**. A round bubble appears over other apps.
+2. Tap **Allow display over other apps** and enable it.
+3. Tap **Show floating button**. A round bubble appears over other apps.
 4. Go to any app and **tap the bubble** to start translating. The first time, Android asks to
    record/cast your screen: choose **Entire screen** and **Start**.
-5. **Tap the bubble again** to stop. It turns blue while active, grey when off.
+5. **Tap the bubble again** to stop. It is yellow while translating, dark green when off.
 
-Long-press the bubble for the **smart menu**: live translate on/off, translate once,
+Long-press the bubble for the **smart menu**: live translation on/off, translate once,
 **translate an area** (drag a box around just the text you want, e.g. a game's dialog box),
-**show text / copy** (read the last translation in a list; tap an entry to copy the translation,
+**read and copy text** (read the last translation in a list; tap an entry to copy the translation,
 long-press to copy the original), swap languages, change the target language, close the bubble. You can also add the **Screen translate** tile to
 Quick Settings, or use the buttons in the notification.
 
-**Font:** pick how translations look under *Font for translations*, or tap **Use a font file** to load
+**Font:** pick how translations look under *How translations look*, or tap **Use a font file** to load
 your own `.ttf` or `.otf`. Letters missing from a font are drawn with the system font.
 
 Tips:
@@ -44,7 +44,7 @@ Tips:
   and pick the matching writing system) so the right OCR model is used.
 - Translations are slightly see-through on purpose: Android only lets taps pass through overlays
   that are at most 80% opaque, so you can still tap buttons under a translation.
-- "Download language now" fetches the translation model (~30 MB per language) over Wi-Fi ahead of time.
+- "Download for offline use" fetches the translation model (~30 MB per language) over Wi-Fi ahead of time.
 
 ### Build it yourself
 Open `android/` in Android Studio, or run `./gradlew assembleRelease` inside `android/`
