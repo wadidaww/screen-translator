@@ -17,6 +17,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.translation.ocr_engine import TextBlock
+from src.ui.overlay_window import font_with_family
 
 
 def format_blocks(blocks: Sequence[TextBlock], include_original: bool = False) -> str:
@@ -39,7 +40,7 @@ class TextPanel(QWidget):
     Click an entry to copy its translation; double-click copies the original text.
     """
 
-    def __init__(self):
+    def __init__(self, font_family: str = ""):
         super().__init__()
         self.setWindowTitle("Translated text - OmniView")
         self.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
@@ -48,6 +49,7 @@ class TextPanel(QWidget):
 
         self.list = QListWidget()
         self.list.setWordWrap(True)
+        self.set_font_family(font_family)
         self.list.setAlternatingRowColors(True)
         self.list.itemClicked.connect(lambda item: self._copy_item(item, original=False))
         self.list.itemDoubleClicked.connect(lambda item: self._copy_item(item, original=True))
@@ -69,6 +71,9 @@ class TextPanel(QWidget):
         layout.addWidget(self.list)
         layout.addWidget(self.status)
         layout.addLayout(buttons)
+
+    def set_font_family(self, family: str) -> None:
+        self.list.setFont(font_with_family(self.font(), family))
 
     def set_blocks(self, blocks: Sequence[TextBlock]) -> None:
         self.blocks = [b for b in blocks if (b.translated or "").strip()]

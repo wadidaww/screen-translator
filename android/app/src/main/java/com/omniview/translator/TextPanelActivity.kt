@@ -24,6 +24,7 @@ class TextPanelActivity : AppCompatActivity() {
         val density = resources.displayMetrics.density
         val pad = (16 * density).toInt()
         val items = TranslatorState.lastItems
+        val typeface = Fonts.typeface(this, Prefs(this).font)
 
         val list = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -37,7 +38,7 @@ class TextPanelActivity : AppCompatActivity() {
             })
         }
         for (item in items) {
-            list.addView(entry(item, pad))
+            list.addView(entry(item, pad, typeface))
         }
 
         val copyAll = Button(this).apply {
@@ -73,7 +74,7 @@ class TextPanelActivity : AppCompatActivity() {
         setContentView(root)
     }
 
-    private fun entry(item: TextItem, pad: Int): View {
+    private fun entry(item: TextItem, pad: Int, font: Typeface): View {
         val original = TextView(this).apply {
             text = item.text
             textSize = 13f
@@ -83,7 +84,7 @@ class TextPanelActivity : AppCompatActivity() {
         val translated = TextView(this).apply {
             text = item.translated
             textSize = 17f
-            setTypeface(typeface, Typeface.BOLD)
+            setTypeface(font, Typeface.BOLD)
         }
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL

@@ -53,6 +53,32 @@
             android:layout_width="match_parent"
             android:layout_height="48dp" />
 
+        <TextView
+            style="@style/TextAppearance.MaterialComponents.Subtitle2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Font for translations" />
+
+        <Spinner
+            android:id="@+id/fontSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <TextView
+            android:id="@+id/fontPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="The quick brown fox 123\nÁéñ Привет 你好 こんにちは"
+            android:textSize="18sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/fontFileButton"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Use a font file (.ttf, .otf)" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/overlayButton"
             android:layout_width="match_parent"

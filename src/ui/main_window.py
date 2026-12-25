@@ -1,4 +1,5 @@
 from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtGui import QFontDatabase
 from PyQt6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -14,6 +15,7 @@ from PyQt6.QtWidgets import (
 
 from src.core.config_manager import ConfigManager
 from src.core.languages import language_name, source_language_codes, target_language_codes
+from src.ui.overlay_window import font_with_family
 
 ENGINES = [
     ("hybrid", "Offline first, online fallback"),
@@ -28,6 +30,22 @@ def _combo(codes, current: str) -> QComboBox:
         combo.addItem(f"{language_name(code)} ({code})", code)
     index = combo.findData(current)
     combo.setCurrentIndex(max(0, index))
+    return combo
+
+
+def _font_combo(current: str) -> QComboBox:
+    combo = QComboBox()
+    combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+    combo.setMinimumContentsLength(24)
+    combo.addItem("System default", "")
+    for family in QFontDatabase.families():
+        # "@" families are Windows' rotated variants for vertical text.
+        if not family.startswith("@") and not QFontDatabase.isPrivateFamily(family):
+            combo.addItem(family, family)
+    if combo.findData(current) < 0:
+        # Keep the choice when the font is missing, so saving does not silently drop it.
+        combo.addItem(f"{current} (not installed)", current)
+    combo.setCurrentIndex(combo.findData(current))
     return combo
 
 
@@ -52,6 +70,11 @@ class MainWindow(QMainWindow):
         self.engine.setCurrentIndex(
             max(0, self.engine.findData(self.config.get("translator_engine", "hybrid")))
         )
+
+        self.font_family = _font_combo(str(self.config.get("font_family") or ""))
+        self.font_preview = QLabel("The quick brown fox 123\nÁéñ Привет 你好 こんにちは")
+        self.font_family.currentIndexChanged.connect(self._update_font_preview)
+        self._update_font_preview()
 
         self.font_size = QSpinBox()
         self.font_size.setRange(0, 48)
@@ -86,6 +109,8 @@ class MainWindow(QMainWindow):
         layout.addRow("Translate from", self.source_lang)
         layout.addRow("Translate to", self.target_lang)
         layout.addRow("Translator", self.engine)
+        layout.addRow("Font", self.font_family)
+        layout.addRow("", self.font_preview)
         layout.addRow("Font size", self.font_size)
         layout.addRow("Overlay opacity", self.opacity)
         layout.addRow("Check screen every", self.interval)
@@ -98,12 +123,18 @@ class MainWindow(QMainWindow):
         layout.addRow(save_btn)
         self.setCentralWidget(container)
 
+    def _update_font_preview(self) -> None:
+        font = font_with_family(self.font(), self.font_family.currentData())
+        font.setPixelSize(18)
+        self.font_preview.setFont(font)
+
     def save_settings(self) -> None:
         engine = self.engine.currentData()
         self.config.set("source_lang", self.source_lang.currentData())
         self.config.set("target_lang", self.target_lang.currentData())
         self.config.set("translator_engine", engine)
         self.config.set("use_online_fallback", engine != "offline")
+        self.config.set("font_family", self.font_family.currentData())
         self.config.set("font_size", self.font_size.value())
         self.config.set("overlay_opacity", self.opacity.value())
         self.config.set("refresh_interval_ms", self.interval.value())

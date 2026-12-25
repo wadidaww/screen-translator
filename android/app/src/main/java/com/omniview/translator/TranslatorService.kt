@@ -87,6 +87,7 @@ class TranslatorService : Service() {
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         prefs = Prefs(this)
         overlay = TranslationOverlayView(this)
+        applyFont()
         menu = SmartMenu(this, windowManager)
         areaSelector = AreaSelector(this, windowManager)
         bubble = FloatingBubble(this, windowManager, prefs, ::toggle, ::openMenu)
@@ -117,9 +118,12 @@ class TranslatorService : Service() {
             ACTION_STOP -> stopSelf()
             ACTION_PROJECTION_RESULT -> onProjectionResult(intent)
             ACTION_SETTINGS_CHANGED -> if (TranslatorState.active) restartLoop()
+            ACTION_FONT_CHANGED -> applyFont()
         }
         return START_NOT_STICKY
     }
+
+    private fun applyFont() = overlay.setTypeface(Fonts.typeface(this, prefs.font))
 
     // ------------------------------------------------------------------ on / off
     private fun toggle() {
@@ -595,6 +599,7 @@ class TranslatorService : Service() {
         const val ACTION_TRANSLATE_AREA = "com.omniview.translator.AREA"
         const val ACTION_STOP = "com.omniview.translator.STOP"
         const val ACTION_SETTINGS_CHANGED = "com.omniview.translator.SETTINGS_CHANGED"
+        const val ACTION_FONT_CHANGED = "com.omniview.translator.FONT_CHANGED"
         const val ACTION_PROJECTION_RESULT = "com.omniview.translator.PROJECTION_RESULT"
         const val EXTRA_RESULT_CODE = "result_code"
         const val EXTRA_RESULT_DATA = "result_data"

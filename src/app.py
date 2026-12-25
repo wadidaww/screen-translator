@@ -171,6 +171,7 @@ class OmniViewApp:
         self.overlay = OverlayWindow(
             opacity=float(self.config.get("overlay_opacity", 1.0)),
             font_size=int(self.config.get("font_size", 0)),
+            font_family=str(self.config.get("font_family") or ""),
         )
         self.settings_window = MainWindow(self.config)
         self.settings_window.settings_saved.connect(self.apply_settings)
@@ -265,7 +266,7 @@ class OmniViewApp:
 
     def show_text_panel(self) -> None:
         if self.text_panel is None:
-            self.text_panel = TextPanel()
+            self.text_panel = TextPanel(self.overlay.font_family)
         self.text_panel.set_blocks(self.last_blocks)
         self.text_panel.show()
         self.text_panel.raise_()
@@ -279,6 +280,9 @@ class OmniViewApp:
     def apply_settings(self) -> None:
         self.overlay.opacity = float(self.config.get("overlay_opacity", 1.0))
         self.overlay.font_size = int(self.config.get("font_size", 0))
+        self.overlay.font_family = str(self.config.get("font_family") or "")
+        if self.text_panel is not None:
+            self.text_panel.set_font_family(self.overlay.font_family)
         self.floating.setVisible(bool(self.config.get("show_floating_button", True)))
         self.button_action.setChecked(self.floating.isVisible())
         self._register_hotkeys()

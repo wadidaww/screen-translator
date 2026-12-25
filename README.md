@@ -36,6 +36,9 @@ Long-press the bubble for the **smart menu**: live translate on/off, translate o
 long-press to copy the original), swap languages, change the target language, close the bubble. You can also add the **Screen translate** tile to
 Quick Settings, or use the buttons in the notification.
 
+**Font:** pick how translations look under *Font for translations*, or tap **Use a font file** to load
+your own `.ttf` or `.otf`. Letters missing from a font are drawn with the system font.
+
 Tips:
 - For Japanese, Chinese, Korean or Hindi, set *Translate from* to that language (or keep *Auto detect*
   and pick the matching writing system) so the right OCR model is used.
@@ -79,7 +82,7 @@ online (Google); run from source (below) for offline Argos translation.
 - Hotkeys (configurable in Settings): `Ctrl+Shift+T` start/stop, `Ctrl+Shift+O` translate once,
   `Ctrl+Shift+R` select area. Global hotkeys need `pynput` and do not work on Wayland.
 - **Settings**: languages, translator (offline first with online fallback / offline only / online only),
-  font size, opacity, refresh speed.
+  font (any font installed on your computer, with a preview), font size, opacity, refresh speed.
 
 Translators:
 - **Offline (Argos):** models download automatically the first time a language pair is used.

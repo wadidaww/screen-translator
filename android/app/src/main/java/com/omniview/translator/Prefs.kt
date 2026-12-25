@@ -21,6 +21,15 @@ class Prefs(context: Context) {
         get() = Script.fromName(prefs.getString("script", Script.LATIN.name))
         set(value) = prefs.edit().putString("script", value.name).apply()
 
+    /** Key of the font for translations, see [Fonts]. */
+    var font: String
+        get() = prefs.getString("font", Fonts.DEFAULT) ?: Fonts.DEFAULT
+        set(value) = prefs.edit().putString("font", value).apply()
+
+    var customFontName: String
+        get() = prefs.getString("custom_font_name", "") ?: ""
+        set(value) = prefs.edit().putString("custom_font_name", value).apply()
+
     var bubbleX: Int
         get() = prefs.getInt("bubble_x", -1)
         set(value) = prefs.edit().putInt("bubble_x", value).apply()
