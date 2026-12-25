@@ -9,7 +9,7 @@ from src.core.config_manager import ConfigManager  # noqa: E402
 
 try:
     from PyQt6.QtCore import QRect
-    from PyQt6.QtGui import QColor, QFontDatabase, QImage
+    from PyQt6.QtGui import QColor, QFontDatabase
     from PyQt6.QtWidgets import QApplication
 
     from src.ui.main_window import MainWindow
@@ -61,7 +61,7 @@ class FontChoiceTests(unittest.TestCase):
             self.skipTest("no fixed-pitch font installed")
         self.assertNotEqual(self._paint(""), self._paint(fixed[0]))
 
-    def _paint(self, family: str) -> QImage:
+    def _paint(self, family: str):
         overlay = OverlayWindow(font_size=20, font_family=family)
         overlay.resize(300, 60)
         overlay.set_items(
