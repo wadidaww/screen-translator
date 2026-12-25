@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
+import android.graphics.Typeface
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
@@ -17,6 +18,11 @@ class TranslationOverlayView(context: Context) : View(context) {
     private val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG)
     private val location = IntArray(2)
     private val density = resources.displayMetrics.density
+
+    fun setTypeface(typeface: Typeface) {
+        textPaint.typeface = typeface
+        invalidate()
+    }
 
     fun show(newItems: List<TextItem>) {
         items = newItems

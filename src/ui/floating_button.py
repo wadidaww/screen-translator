@@ -7,6 +7,7 @@ from PyQt6.QtGui import QColor, QMouseEvent, QPainter, QPen
 from PyQt6.QtWidgets import QMenu, QWidget
 
 from src.ui.overlay_window import exclude_from_capture
+from src.ui.theme import LAMP, ON_LAMP, SIGN
 
 SIZE = 48
 DRAG_THRESHOLD = 6
@@ -15,21 +16,24 @@ DRAG_THRESHOLD = 6
 def paint_translate_icon(painter: QPainter, rect: QRectF, active: bool, busy: bool = False) -> None:
     """Draw the button face: a globe with no letters, so OCR never picks it up."""
     painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
-    fill = QColor(26, 115, 232) if active else QColor(90, 90, 90)
-    painter.setPen(QPen(QColor(255, 255, 255, 200), 2))
+    # Lit when translating, dark when not.
+    fill = QColor(LAMP if active else SIGN)
+    line = QColor(ON_LAMP) if active else QColor(255, 255, 255)
+    rim = QColor(SIGN) if active else QColor(255, 255, 255, 200)
+    painter.setPen(QPen(rim, 2))
     painter.setBrush(fill)
     painter.drawEllipse(rect.adjusted(2, 2, -2, -2))
     inner = rect.adjusted(
         rect.width() * 0.28, rect.height() * 0.28, -rect.width() * 0.28, -rect.height() * 0.28
     )
     painter.setBrush(Qt.BrushStyle.NoBrush)
-    painter.setPen(QPen(QColor(255, 255, 255), 2))
+    painter.setPen(QPen(line, 2))
     painter.drawEllipse(inner)
     painter.drawEllipse(inner.adjusted(inner.width() * 0.3, 0, -inner.width() * 0.3, 0))
     center = inner.center()
     painter.drawLine(QPointF(inner.left(), center.y()), QPointF(inner.right(), center.y()))
     if busy:
-        painter.setPen(QPen(QColor(255, 214, 0), 3))
+        painter.setPen(QPen(QColor(255, 255, 255), 3))
         painter.drawArc(rect.adjusted(3, 3, -3, -3), 90 * 16, -120 * 16)
 
 

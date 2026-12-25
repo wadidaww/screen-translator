@@ -2,6 +2,7 @@ package com.omniview.translator
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.view.Gravity
@@ -35,7 +36,10 @@ class FloatingBubble(
         val pad = (14 * density).toInt()
         setPadding(pad, pad, pad, pad)
     }
-    private val spinner = ProgressBar(context).apply { visibility = View.GONE }
+    private val spinner = ProgressBar(context).apply {
+        visibility = View.GONE
+        indeterminateTintList = ColorStateList.valueOf(context.getColor(R.color.sign))
+    }
     private val root = FrameLayout(context).apply {
         setBackgroundResource(R.drawable.bubble_idle)
         elevation = 6 * density
@@ -72,6 +76,7 @@ class FloatingBubble(
 
     fun setActive(active: Boolean) {
         root.setBackgroundResource(if (active) R.drawable.bubble_active else R.drawable.bubble_idle)
+        icon.setColorFilter(context.getColor(if (active) R.color.on_lamp else R.color.on_sign))
     }
 
     fun setBusy(busy: Boolean) {
@@ -178,7 +183,12 @@ class SmartMenu(
     private val density = context.resources.displayMetrics.density
     private var view: View? = null
 
-    data class Item(val label: String, val action: () -> Unit)
+    data class Item(
+        val label: String,
+        val icon: Int,
+        val highlighted: Boolean = false,
+        val action: () -> Unit,
+    )
 
     val isShowing: Boolean get() = view != null
 
@@ -195,7 +205,16 @@ class SmartMenu(
             list.addView(TextView(context).apply {
                 text = item.label
                 textSize = 16f
-                setTextColor(0xFFFFFFFF.toInt())
+                gravity = Gravity.CENTER_VERTICAL
+                setTextColor(context.getColor(R.color.on_sign))
+                setBackgroundResource(R.drawable.menu_item_bg)
+                val color = if (item.highlighted) R.color.lamp else R.color.on_sign_muted
+                val iconSize = (22 * density).toInt()
+                val icon = context.getDrawable(item.icon)?.mutate()
+                icon?.setTint(context.getColor(color))
+                icon?.setBounds(0, 0, iconSize, iconSize)
+                setCompoundDrawables(icon, null, null, null)
+                compoundDrawablePadding = (16 * density).toInt()
                 val h = (14 * density).toInt()
                 val v = (12 * density).toInt()
                 setPadding(h, v, h, v)

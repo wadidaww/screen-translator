@@ -31,6 +31,7 @@ class ConfigManager:
         "translator_engine": "hybrid",
         "use_online_fallback": True,
         "overlay_opacity": 1.0,
+        "font_family": "",  # "" = system default font
         "font_size": 0,  # 0 = fit text to the original box
         "refresh_interval_ms": 600,
         # Linux only: how often to peek under the overlay for text that changed in place

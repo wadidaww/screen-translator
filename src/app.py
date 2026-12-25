@@ -21,6 +21,7 @@ from src.ui.main_window import MainWindow
 from src.ui.overlay_window import OverlayItem, OverlayWindow
 from src.ui.region_selector import RegionSelector
 from src.ui.text_panel import TextPanel
+from src.ui.theme import install_theme
 
 LOGGER = logging.getLogger(__name__)
 LogicalRect = Tuple[int, int, int, int]
@@ -167,10 +168,13 @@ class OmniViewApp:
         self.qt_app = QApplication(sys.argv)
         self.qt_app.setQuitOnLastWindowClosed(False)
         self.qt_app.setApplicationName("OmniView Translator")
+        self.qt_app.setWindowIcon(make_icon(True))
+        install_theme(self.qt_app)
         self.config = ConfigManager()
         self.overlay = OverlayWindow(
             opacity=float(self.config.get("overlay_opacity", 1.0)),
             font_size=int(self.config.get("font_size", 0)),
+            font_family=str(self.config.get("font_family") or ""),
         )
         self.settings_window = MainWindow(self.config)
         self.settings_window.settings_saved.connect(self.apply_settings)
@@ -265,7 +269,7 @@ class OmniViewApp:
 
     def show_text_panel(self) -> None:
         if self.text_panel is None:
-            self.text_panel = TextPanel()
+            self.text_panel = TextPanel(self.overlay.font_family)
         self.text_panel.set_blocks(self.last_blocks)
         self.text_panel.show()
         self.text_panel.raise_()
@@ -279,6 +283,9 @@ class OmniViewApp:
     def apply_settings(self) -> None:
         self.overlay.opacity = float(self.config.get("overlay_opacity", 1.0))
         self.overlay.font_size = int(self.config.get("font_size", 0))
+        self.overlay.font_family = str(self.config.get("font_family") or "")
+        if self.text_panel is not None:
+            self.text_panel.set_font_family(self.overlay.font_family)
         self.floating.setVisible(bool(self.config.get("show_floating_button", True)))
         self.button_action.setChecked(self.floating.isVisible())
         self._register_hotkeys()

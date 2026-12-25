@@ -8,97 +8,266 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingTop="16dp"
+        android:paddingBottom="28dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Translate anything on your screen. A floating button stays on top of other apps: tap it to turn translation on or off, long-press it for more options."
-            android:textSize="15sp" />
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="@string/app_name"
+            android:textColor="@color/ink"
+            android:textSize="20sp"
+            android:fontFamily="sans-serif-medium" />
 
-        <TextView
-            style="@style/TextAppearance.MaterialComponents.Subtitle2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Translate from" />
-
-        <Spinner
-            android:id="@+id/sourceSpinner"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp" />
-
-        <TextView
-            style="@style/TextAppearance.MaterialComponents.Subtitle2"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/sign_bg"
+            android:clipToOutline="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/source"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:orientation="vertical"
+                    android:paddingStart="24dp"
+                    android:paddingTop="20dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView style="@style/SignLabel" android:text="Translate from" />
+
+                    <TextView android:id="@+id/sourceValue" style="@style/SignLanguage" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@color/sign_line" />
+
+                <LinearLayout
+                    android:id="@+id/target"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:orientation="vertical"
+                    android:paddingStart="24dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="20dp">
+
+                    <TextView style="@style/SignLabel" android:text="Translate to" />
+
+                    <TextView android:id="@+id/targetValue" style="@style/SignLanguage" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/swapButton"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="12dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Swap languages"
+                android:src="@drawable/ic_swap" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/script"
+            style="@style/Row">
+
+            <ImageView style="@style/RowIcon" android:src="@drawable/ic_text" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/RowText" android:text="Writing system to read" />
+
+                <TextView
+                    android:id="@+id/scriptValue"
+                    style="@style/RowText.Value"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/mainButton"
+            style="@style/LampButton"
+            android:layout_marginStart="12dp"
             android:layout_marginTop="12dp"
-            android:text="Translate to" />
-
-        <Spinner
-            android:id="@+id/targetSpinner"
-            android:layout_width="match_parent"
-            android:layout_height="48dp" />
-
-        <TextView
-            android:id="@+id/scriptLabel"
-            style="@style/TextAppearance.MaterialComponents.Subtitle2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Writing system to read (for auto detect)" />
-
-        <Spinner
-            android:id="@+id/scriptSpinner"
-            android:layout_width="match_parent"
-            android:layout_height="48dp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/overlayButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="1. Allow display over other apps" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/startButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="2. Show floating button" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/stopButton"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Hide floating button" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/downloadButton"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Download language now (works offline afterwards)" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/textButton"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Show last translated text (copy)" />
+            android:layout_marginEnd="12dp" />
 
         <TextView
             android:id="@+id/statusText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textSize="14sp" />
+            style="@style/RowText.Value"
+            android:layout_marginTop="6dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp" />
 
         <TextView
+            style="@style/RowText"
+            android:layout_marginTop="32dp"
+            android:fontFamily="sans-serif-medium"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="How translations look"
+            android:textSize="18sp" />
+
+        <!-- The original text, and the translation as it is painted over it. -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Tips\n• The first time you turn it on, Android asks to record or cast the screen. Choose “Entire screen”.\n• You can also add the “Screen translate” tile to Quick Settings.\n• Translations are see-through for touches: tap buttons under them as usual.\n• Long-press the bubble: translate once, translate just an area, show the text to copy it, swap languages, close."
-            android:textSize="13sp" />
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/panel_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/RowText.Value"
+                android:text="La puerta está cerrada con llave." />
+
+            <TextView
+                android:id="@+id/fontPreview"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/caption_bg"
+                android:paddingStart="10dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="6dp"
+                android:text="The door is locked.\nДверь закрыта. 门锁着。"
+                android:textColor="@color/on_sign"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/font"
+            style="@style/Row">
+
+            <ImageView style="@style/RowIcon" android:src="@drawable/ic_font" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/RowText" android:text="Font" />
+
+                <TextView
+                    android:id="@+id/fontValue"
+                    style="@style/RowText.Value"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/fontFile"
+            style="@style/Row">
+
+            <ImageView style="@style/RowIcon" android:src="@drawable/ic_file" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/RowText" android:text="Use a font file" />
+
+                <TextView
+                    android:id="@+id/fontFileValue"
+                    style="@style/RowText.Value"
+                    android:text="Add your own .ttf or .otf" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/RowText"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif-medium"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="4dp"
+            android:text="Tools"
+            android:textSize="18sp" />
+
+        <LinearLayout
+            android:id="@+id/download"
+            style="@style/Row">
+
+            <ImageView style="@style/RowIcon" android:src="@drawable/ic_download" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/RowText" android:text="Download for offline use" />
+
+                <TextView
+                    android:id="@+id/downloadValue"
+                    style="@style/RowText.Value"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lastText"
+            style="@style/Row">
+
+            <ImageView style="@style/RowIcon" android:src="@drawable/ic_text" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/RowText" android:text="Last translated text" />
+
+                <TextView
+                    android:id="@+id/lastTextValue"
+                    style="@style/RowText.Value"
+                    android:text="Read it as a list and copy it" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/RowText"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif-medium"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="Using the floating button"
+            android:textSize="18sp" />
+
+        <TextView
+            style="@style/RowText.Value"
+            android:layout_marginTop="8dp"
+            android:lineSpacingMultiplier="1.2"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="Tap it in any app to start or stop translating. The first time, Android asks to record or cast the screen: choose “Entire screen”.\n\nPress and hold it to translate once, translate only part of the screen, or copy the text.\n\nYou can still tap buttons underneath a translation. There is also a “Screen translate” tile for Quick Settings." />
     </LinearLayout>
 </ScrollView>

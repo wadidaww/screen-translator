@@ -29,6 +29,14 @@ class OverlayItem:
     foreground: QColor
 
 
+def font_with_family(base: QFont, family: str) -> QFont:
+    """Copy of ``base`` in ``family``; empty keeps the default. Qt substitutes missing glyphs."""
+    font = QFont(base)
+    if family:
+        font.setFamily(family)
+    return font
+
+
 def fit_font_size(text: str, rect: QRect, base_font: QFont, fixed_px: int = 0) -> int:
     """Largest pixel size (binary search) at which ``text`` word-wraps inside ``rect``."""
     if fixed_px:
@@ -67,7 +75,7 @@ def exclude_from_capture(widget: QWidget) -> bool:
 
 
 class OverlayWindow(QWidget):
-    def __init__(self, opacity: float = 1.0, font_size: int = 0):
+    def __init__(self, opacity: float = 1.0, font_size: int = 0, font_family: str = ""):
         super().__init__()
         flags = (
             Qt.WindowType.WindowStaysOnTopHint
@@ -84,6 +92,7 @@ class OverlayWindow(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
         self.opacity = opacity
         self.font_size = font_size
+        self.font_family = font_family
         self.items: List[OverlayItem] = []
         self.excluded_from_capture = False
         self._exclusion_tried = False
@@ -115,7 +124,7 @@ class OverlayWindow(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
         painter.setRenderHint(QPainter.RenderHint.TextAntialiasing, True)
-        base_font = QFont(self.font())
+        base_font = font_with_family(self.font(), self.font_family)
         for item in self.items:
             rect = item.rect.adjusted(-BOX_PADDING, -BOX_PADDING, BOX_PADDING, BOX_PADDING)
             background = QColor(item.background)

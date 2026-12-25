@@ -11,6 +11,8 @@ enum class Script(val label: String) {
     KOREAN("Korean"),
     DEVANAGARI("Devanagari (Hindi, Marathi…)");
 
+    override fun toString() = label
+
     companion object {
         fun fromName(name: String?): Script = entries.firstOrNull { it.name == name } ?: LATIN
 
@@ -38,6 +40,10 @@ object Languages {
     }
 
     val sources: List<Language> by lazy { listOf(Language(Prefs.AUTO, "Auto detect")) + all }
+
+    /** Name without the language code, for headings. */
+    fun shortName(code: String): String =
+        if (code == Prefs.AUTO) "Auto detect" else displayName(code).removeSuffix(" ($code)")
 
     fun displayName(code: String): String {
         val locale = Locale.forLanguageTag(code)

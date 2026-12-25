@@ -15,6 +15,8 @@ jobs:
   build:
     name: Build APK
     runs-on: ubuntu-latest
+    env:
+      RUNTIME: 14-robolectric-10818077-i7 # Android 14, as pinned by Robolectric 4.14.1
     defaults:
       run:
         working-directory: android
@@ -30,6 +32,35 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+
+      # Robolectric fetches this runtime itself, once, with no retry, and Maven Central often
+      # turns GitHub's machines away. Put it where Robolectric looks, with retries and a cache.
+      - name: Cache the Android runtime for tests
+        id: runtime
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ env.RUNTIME }}
+
+      - name: Download the Android runtime for tests
+        if: steps.runtime.outputs.cache-hit != 'true'
+        run: |
+          path=org/robolectric/android-all-instrumented/$RUNTIME
+          mkdir -p ~/.m2/repository/$path && cd ~/.m2/repository/$path
+          for ext in pom pom.sha512 jar jar.sha512; do
+            curl -fsSLO --retry 8 --retry-all-errors --retry-max-time 600 \
+              "https://repo1.maven.org/maven2/$path/android-all-instrumented-$RUNTIME.$ext"
+          done
+
+      - name: Open every screen and take pictures
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Upload screen pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-screenshots
+          path: android/app/build/screenshots/*.png
 
       - name: Build release APK
         run: ./gradlew --no-daemon assembleRelease
