@@ -1,0 +1,10 @@
+<resources>
+    <color name="page">#0D1B1E</color>
+    <color name="panel">#182B2F</color>
+    <color name="ink">#E4EEEE</color>
+    <color name="ink_muted">#9DB5B7</color>
+    <color name="accent">#7CCBD1</color>
+    <color name="on_accent">#06292D</color>
+    <color name="line">#2B4246</color>
+    <color name="error">#F2B8B5</color>
+</resources>

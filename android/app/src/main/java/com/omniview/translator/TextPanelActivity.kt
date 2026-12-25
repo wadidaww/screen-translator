@@ -2,13 +2,9 @@ package com.omniview.translator
 
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
-import android.view.ViewGroup
-import android.widget.Button
 import android.widget.LinearLayout
-import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -20,84 +16,38 @@ import androidx.appcompat.app.AppCompatActivity
 class TextPanelActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        title = "Translated text"
-        val density = resources.displayMetrics.density
-        val pad = (16 * density).toInt()
+        setContentView(R.layout.activity_text_panel)
+        findViewById<View>(R.id.backButton).setOnClickListener { finish() }
+
         val items = TranslatorState.lastItems
-        val typeface = Fonts.typeface(this, Prefs(this).font)
-
-        val list = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(pad, pad / 2, pad, pad / 2)
-        }
-        if (items.isEmpty()) {
-            list.addView(TextView(this).apply {
-                text = "Nothing translated yet. Tap the floating button in any app first."
-                textSize = 15f
-                setPadding(0, pad, 0, pad)
-            })
-        }
+        val font = Fonts.typeface(this, Prefs(this).font)
+        val entries = findViewById<LinearLayout>(R.id.entries)
         for (item in items) {
-            list.addView(entry(item, pad, typeface))
-        }
-
-        val copyAll = Button(this).apply {
-            text = "Copy all translations"
-            isEnabled = items.isNotEmpty()
-            setOnClickListener {
-                copy(items.joinToString("\n\n") { it.translated }, "All translations copied")
+            val row = layoutInflater.inflate(R.layout.item_translation, entries, false)
+            row.findViewById<TextView>(R.id.original).text = item.text
+            row.findViewById<TextView>(R.id.translated).apply {
+                text = item.translated
+                typeface = font
             }
-        }
-        val copyBoth = Button(this).apply {
-            text = "Copy original + translation"
-            isEnabled = items.isNotEmpty()
-            setOnClickListener {
-                copy(
-                    items.joinToString("\n\n") { "${it.text}\n→ ${it.translated}" },
-                    "Copied",
-                )
-            }
-        }
-        val buttons = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(pad, 0, pad, pad)
-            addView(copyAll)
-            addView(copyBoth)
-        }
-
-        val scroll = ScrollView(this).apply { addView(list) }
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
-            addView(buttons)
-        }
-        setContentView(root)
-    }
-
-    private fun entry(item: TextItem, pad: Int, font: Typeface): View {
-        val original = TextView(this).apply {
-            text = item.text
-            textSize = 13f
-            alpha = 0.7f
-            setTextIsSelectable(false)
-        }
-        val translated = TextView(this).apply {
-            text = item.translated
-            textSize = 17f
-            setTypeface(font, Typeface.BOLD)
-        }
-        return LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(0, pad / 2, 0, pad / 2)
-            addView(original)
-            addView(translated)
-            isClickable = true
-            setBackgroundResource(android.R.drawable.list_selector_background)
-            setOnClickListener { copy(item.translated, "Translation copied") }
-            setOnLongClickListener {
+            row.setOnClickListener { copy(item.translated, "Translation copied") }
+            row.setOnLongClickListener {
                 copy(item.text, "Original copied")
                 true
             }
+            entries.addView(row)
+        }
+        if (items.isEmpty()) {
+            findViewById<View>(R.id.emptyText).visibility = View.VISIBLE
+            findViewById<View>(R.id.copyButtons).visibility = View.GONE
+        }
+        findViewById<View>(R.id.copyAll).setOnClickListener {
+            copy(items.joinToString("\n\n") { it.translated }, "Translations copied")
+        }
+        findViewById<View>(R.id.copyBoth).setOnClickListener {
+            copy(
+                items.joinToString("\n\n") { "${it.text}\n→ ${it.translated}" },
+                "Originals and translations copied",
+            )
         }
     }
 

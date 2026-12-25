@@ -31,6 +31,29 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Open every screen and take pictures
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Upload screen pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-screenshots
+          path: android/app/build/screenshots/*.png
+
+      - name: TEMP print pictures
+        if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null
+          for f in app/build/screenshots/*.png; do
+            echo "IMG $(basename $f) $(convert $f -resize 60% -quality 80 jpg:- | base64 -w0)"
+          done
+          python3 - <<'P'
+          import glob,re
+          for f in glob.glob('app/build/test-results/**/*.xml',recursive=True):
+              s=open(f).read(); print(re.findall(r'<testsuite [^>]*>',s)); print('\n'.join(re.findall(r'<failure.*?(?=\n\tat org.junit)',s,re.S))[:6000])
+          P
+
       - name: Build release APK
         run: ./gradlew --no-daemon assembleRelease
 

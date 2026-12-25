@@ -445,21 +445,25 @@ class TranslatorService : Service() {
     private fun openMenu() {
         val active = TranslatorState.active
         val items = listOf(
-            SmartMenu.Item(if (active && liveMode) "⏸  Stop live translation" else "▶  Live translate") {
+            SmartMenu.Item(
+                if (active && liveMode) "Stop translating" else "Translate live",
+                if (active && liveMode) R.drawable.ic_stop else R.drawable.ic_play,
+                highlighted = true,
+            ) {
                 if (active && liveMode) deactivate() else {
                     deactivate()
                     activate(live = true)
                 }
             },
-            SmartMenu.Item("⚡  Translate once") {
+            SmartMenu.Item("Translate once", R.drawable.ic_once) {
                 deactivate()
                 activate(live = false)
             },
-            SmartMenu.Item("▣  Translate an area…") { pickArea() },
-            SmartMenu.Item("☰  Show text / copy") { showTextPanel() },
-            SmartMenu.Item("⇄  Swap languages") { swapLanguages() },
-            SmartMenu.Item("🌐  To: ${Languages.displayName(prefs.targetLang)}…") { openSettings() },
-            SmartMenu.Item("✕  Close bubble") { stopSelf() },
+            SmartMenu.Item("Translate an area", R.drawable.ic_area) { pickArea() },
+            SmartMenu.Item("Read and copy text", R.drawable.ic_text) { showTextPanel() },
+            SmartMenu.Item("Swap languages", R.drawable.ic_swap) { swapLanguages() },
+            SmartMenu.Item("To ${Languages.shortName(prefs.targetLang)}", R.drawable.ic_translate) { openSettings() },
+            SmartMenu.Item("Close floating button", R.drawable.ic_close) { stopSelf() },
         )
         bubble.setBusy(false)
         menu.show(bubble.anchorX, bubble.anchorY, items)

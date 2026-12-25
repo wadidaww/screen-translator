@@ -74,14 +74,14 @@ class AreaSelector(
         }
         private val border = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            strokeWidth = 2 * density
-            color = Color.rgb(66, 165, 245)
+            strokeWidth = 3 * density
+            color = context.getColor(R.color.lamp)
         }
         private val hintPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
             textSize = 16 * density
         }
-        private val hintBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(200, 0, 0, 0) }
+        private val hintBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.getColor(R.color.menu_bg) }
         private val location = IntArray(2)
         private var startX = 0f
         private var startY = 0f

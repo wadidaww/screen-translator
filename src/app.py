@@ -21,6 +21,7 @@ from src.ui.main_window import MainWindow
 from src.ui.overlay_window import OverlayItem, OverlayWindow
 from src.ui.region_selector import RegionSelector
 from src.ui.text_panel import TextPanel
+from src.ui.theme import install_theme
 
 LOGGER = logging.getLogger(__name__)
 LogicalRect = Tuple[int, int, int, int]
@@ -167,6 +168,8 @@ class OmniViewApp:
         self.qt_app = QApplication(sys.argv)
         self.qt_app.setQuitOnLastWindowClosed(False)
         self.qt_app.setApplicationName("OmniView Translator")
+        self.qt_app.setWindowIcon(make_icon(True))
+        install_theme(self.qt_app)
         self.config = ConfigManager()
         self.overlay = OverlayWindow(
             opacity=float(self.config.get("overlay_opacity", 1.0)),

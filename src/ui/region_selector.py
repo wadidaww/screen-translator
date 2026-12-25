@@ -2,6 +2,8 @@ from PyQt6.QtCore import QPoint, QRect, Qt, pyqtSignal
 from PyQt6.QtGui import QColor, QGuiApplication, QPainter, QPen
 from PyQt6.QtWidgets import QWidget
 
+from src.ui.theme import LAMP, SIGN
+
 MIN_REGION = 20
 
 
@@ -59,14 +61,23 @@ class RegionSelector(QWidget):
             painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_Clear)
             painter.fillRect(rect, Qt.GlobalColor.transparent)
             painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
-            painter.setPen(QPen(QColor(0, 200, 255), 2))
+            painter.setPen(QPen(QColor(LAMP), 3))
             painter.drawRect(rect)
-            painter.drawText(rect.bottomLeft() + QPoint(4, 16), f"{rect.width()} x {rect.height()}")
+            size = f"{rect.width()} × {rect.height()}"
+            self._draw_hint(painter, rect.center().x(), rect.bottom() + 26, size)
         else:
-            painter.setPen(QColor(255, 255, 255))
-            painter.drawText(
-                self.rect(),
-                int(Qt.AlignmentFlag.AlignCenter),
-                "Drag to select the area to translate  (Esc to cancel)",
-            )
+            # The window spans every monitor, so centre the hint on the main one.
+            center = self.mapFromGlobal(QGuiApplication.primaryScreen().geometry().center())
+            hint = "Drag a box around the text to translate. Press Esc to cancel."
+            self._draw_hint(painter, center.x(), center.y(), hint)
         painter.end()
+
+    def _draw_hint(self, painter: QPainter, x: int, y: int, text: str) -> None:
+        box = painter.fontMetrics().boundingRect(text).adjusted(-14, -8, 14, 8)
+        box.moveCenter(QPoint(x, y))
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(QColor(SIGN))
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+        painter.drawRoundedRect(box, 8, 8)
+        painter.setPen(QColor(255, 255, 255))
+        painter.drawText(box, int(Qt.AlignmentFlag.AlignCenter), text)
