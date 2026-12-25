@@ -213,7 +213,7 @@ class SmartMenu(
                 val icon = context.getDrawable(item.icon)?.mutate()
                 icon?.setTint(context.getColor(color))
                 icon?.setBounds(0, 0, iconSize, iconSize)
-                setCompoundDrawablesRelative(icon, null, null, null)
+                setCompoundDrawables(icon, null, null, null)
                 compoundDrawablePadding = (16 * density).toInt()
                 val h = (14 * density).toInt()
                 val v = (12 * density).toInt()

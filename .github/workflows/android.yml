@@ -46,7 +46,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq imagemagick >/dev/null
           for f in app/build/screenshots/*.png; do
-            echo "IMG $(basename $f) $(convert $f -resize 60% -quality 80 jpg:- | base64 -w0)"
+            echo "IMG $(basename $f) $(convert $f -quality 88 jpg:- | base64 -w0)"
           done
           python3 - <<'P'
           import glob,re

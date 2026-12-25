@@ -38,6 +38,7 @@ class TextPanelActivity : AppCompatActivity() {
         }
         if (items.isEmpty()) {
             findViewById<View>(R.id.emptyText).visibility = View.VISIBLE
+            findViewById<View>(R.id.entriesScroll).visibility = View.GONE
             findViewById<View>(R.id.copyButtons).visibility = View.GONE
         }
         findViewById<View>(R.id.copyAll).setOnClickListener {

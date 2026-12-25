@@ -462,7 +462,7 @@ class TranslatorService : Service() {
             SmartMenu.Item("Translate an area", R.drawable.ic_area) { pickArea() },
             SmartMenu.Item("Read and copy text", R.drawable.ic_text) { showTextPanel() },
             SmartMenu.Item("Swap languages", R.drawable.ic_swap) { swapLanguages() },
-            SmartMenu.Item("To ${Languages.shortName(prefs.targetLang)}", R.drawable.ic_translate) { openSettings() },
+            SmartMenu.Item("Language: ${Languages.shortName(prefs.targetLang)}", R.drawable.ic_translate) { openSettings() },
             SmartMenu.Item("Close floating button", R.drawable.ic_close) { stopSelf() },
         )
         bubble.setBusy(false)

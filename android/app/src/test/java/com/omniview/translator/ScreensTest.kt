@@ -86,7 +86,7 @@ class ScreensTest {
                 SmartMenu.Item("Translate an area", R.drawable.ic_area) {},
                 SmartMenu.Item("Read and copy text", R.drawable.ic_text) {},
                 SmartMenu.Item("Swap languages", R.drawable.ic_swap) {},
-                SmartMenu.Item("To English", R.drawable.ic_translate) {},
+                SmartMenu.Item("Language: English", R.drawable.ic_translate) {},
                 SmartMenu.Item("Close floating button", R.drawable.ic_close) {},
             ),
         )
